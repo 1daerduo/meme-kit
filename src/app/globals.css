@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-hue: 142;
+  --brand: hsl(var(--brand-hue), 71%, 45%);
+  --brand-dark: hsl(var(--brand-hue), 71%, 30%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+/* Barcode preview container */
+.barcode-preview svg,
+.barcode-preview canvas,
+.barcode-preview img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .label-sheet {
+    page-break-after: always;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Label grid */
+.label-grid {
+  display: grid;
+  gap: var(--label-gap-y, 8px) var(--label-gap-x, 8px);
+  grid-template-columns: repeat(var(--label-cols, 3), var(--label-w, 63.5mm));
+  grid-template-rows: repeat(var(--label-rows, 10), var(--label-h, 25.4mm));
+}
+
+.label-cell {
+  border: 1px dashed #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2mm;
+  background: white;
+}
+
+.label-cell svg,
+.label-cell canvas,
+.label-cell img {
+  max-width: 100%;
+  max-height: 80%;
+}
+
+.label-cell .label-text {
+  font-size: 10px;
+  color: #333;
+  margin-top: 1mm;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* Print label sheet */
+@media print {
+  .label-grid {
+    gap: 0;
+  }
+  .label-cell {
+    border: none;
+    padding: 2mm;
+  }
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-200 shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-600/30 active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-8 rounded-xl transition-all duration-200 border border-gray-200 hover:border-gray-300 active:scale-[0.98];
+}
+
+.btn-outline {
+  @apply bg-transparent hover:bg-brand-50 text-brand-700 font-semibold py-2 px-6 rounded-xl transition-all duration-200 border-2 border-brand-500 hover:border-brand-600 active:scale-[0.98];
+}
+
+/* Card */
+.card {
+  @apply bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:border-brand-200 transition-all duration-300;
+}
+
+/* Format card */
+.format-card {
+  @apply bg-white rounded-xl border border-gray-100 p-5 hover:shadow-lg hover:border-brand-200 transition-all duration-300 cursor-pointer;
+}
+
+.format-card:hover .format-icon {
+  @apply scale-110;
+}
+
+.format-icon {
+  @apply transition-transform duration-300 text-2xl;
+}
+
+/* Drop zone */
+.drop-zone {
+  @apply border-2 border-dashed border-gray-300 rounded-xl p-8 text-center transition-all duration-200 hover:border-brand-400 hover:bg-brand-50/50;
+}
+
+.drop-zone-active {
+  @apply border-brand-500 bg-brand-50 scale-[1.02];
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 rounded-full bg-brand-500 transition-all duration-300 ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Hero gradient text */
+.hero-gradient {
+  @apply bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent;
+}
+
+/* Color input styling */
+input[type="color"] {
+  @apply w-10 h-10 rounded-lg border-2 border-gray-200 cursor-pointer p-0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
